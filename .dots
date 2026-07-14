@@ -1,4 +1,6 @@
-#!/usr/bin/env bash
+#!/usr/bin/env zsh
+# Updated 2026: converted from bash to zsh (default shell on modern macOS)
+# and targeted at Apple Silicon Macs.
 
 function runDots() {
     # Ask for the administrator password upfront
@@ -10,7 +12,7 @@ function runDots() {
     # Run sections based on command line arguments
     for ARG in "$@"
     do
-        if [ $ARG == "bootstrap" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "bootstrap" || $ARG == "all" ]]; then
             echo ""
             echo "------------------------------"
             echo "Syncing the dev-setup repo to your local machine."
@@ -18,16 +20,16 @@ function runDots() {
             echo ""
             ./bootstrap.sh
         fi
-        if [ $ARG == "osxprep" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "osxprep" || $ARG == "all" ]]; then
             # Run the osxprep.sh Script
             echo ""
             echo "------------------------------"
-            echo "Updating OSX and installing Xcode command line tools"
+            echo "Updating macOS and installing Xcode command line tools"
             echo "------------------------------"
             echo ""
             ./osxprep.sh
         fi
-        if [ $ARG == "brew" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "brew" || $ARG == "all" ]]; then
             # Run the brew.sh Script
             # For a full listing of installed formulae and apps, refer to
             # the commented brew.sh source file directly and tweak it to
@@ -35,27 +37,25 @@ function runDots() {
             echo ""
             echo "------------------------------"
             echo "Installing Homebrew along with some common formulae and apps."
-            echo "This might awhile to complete, as some formulae need to be installed from source."
+            echo "This might take a while to complete."
             echo "------------------------------"
             echo ""
             ./brew.sh
         fi
-        if [ $ARG == "osx" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "osx" || $ARG == "all" ]]; then
             # Run the osx.sh Script
             # I strongly suggest you read through the commented osx.sh
             # source file and tweak any settings based on your personal
             # preferences. The script defaults are intended for you to
-            # customize. For example, if you are not running an SSD you
-            # might want to change some of the settings listed in the
-            # SSD section.
+            # customize.
             echo ""
             echo "------------------------------"
-            echo "Setting sensible OSX defaults."
+            echo "Setting sensible macOS defaults."
             echo "------------------------------"
             echo ""
             ./osx.sh
         fi
-        if [ $ARG == "pydata" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "pydata" || $ARG == "all" ]]; then
             # Run the pydata.sh Script
             echo "------------------------------"
             echo "Setting up Python data development environment."
@@ -63,7 +63,7 @@ function runDots() {
             echo ""
             ./pydata.sh
         fi
-        if [ $ARG == "aws" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "aws" || $ARG == "all" ]]; then
             # Run the aws.sh Script
             echo "------------------------------"
             echo "Setting up AWS development environment."
@@ -71,7 +71,7 @@ function runDots() {
             echo ""
             ./aws.sh
         fi
-        if [ $ARG == "datastores" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "datastores" || $ARG == "all" ]]; then
             # Run the datastores.sh Script
             echo "------------------------------"
             echo "Setting up data stores."
@@ -79,7 +79,7 @@ function runDots() {
             echo ""
             ./datastores.sh
         fi
-        if [ $ARG == "web" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "web" || $ARG == "all" ]]; then
             # Run the web.sh Script
             echo "------------------------------"
             echo "Setting up JavaScript web development environment."
@@ -87,7 +87,7 @@ function runDots() {
             echo ""
             ./web.sh
         fi
-        if [ $ARG == "android" ] || [ $ARG == "all" ]; then
+        if [[ $ARG == "android" || $ARG == "all" ]]; then
             # Run the android.sh Script
             echo "------------------------------"
             echo "Setting up Android development environment."
@@ -102,10 +102,12 @@ function runDots() {
     echo "------------------------------"
 }
 
-read -p "This script may overwrite existing files in your home directory. Are you sure? (y/n) " -n 1;
-echo "";
-if [[ $REPLY =~ ^[Yy]$ ]]; then
-    runDots $@
-fi;
+# zsh `read -q` returns success on y/Y
+if read -q "REPLY?This script may overwrite existing files in your home directory. Are you sure? (y/n) "; then
+    echo ""
+    runDots "$@"
+else
+    echo ""
+fi
 
-unset runDots;
+unset -f runDots

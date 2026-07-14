@@ -1,4 +1,5 @@
-#!/usr/bin/env bash
+#!/usr/bin/env zsh
+# Updated 2026: converted from bash to zsh. Works on Apple Silicon Macs.
 
 # Ask for the administrator password upfront
 sudo -v
@@ -8,7 +9,7 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 # Step 1: Update the OS and Install Xcode Tools
 echo "------------------------------"
-echo "Updating OSX.  If this requires a restart, run the script again."
+echo "Updating macOS.  If this requires a restart, run the script again."
 # Install all available updates
 sudo softwareupdate -ia --verbose
 # Install only recommended available updates
@@ -16,5 +17,9 @@ sudo softwareupdate -ia --verbose
 
 echo "------------------------------"
 echo "Installing Xcode Command Line Tools."
-# Install Xcode command line tools
+# Install Xcode command line tools (includes git, clang, etc.)
 xcode-select --install
+
+# On Apple Silicon, Rosetta 2 is needed to run any remaining Intel-only apps.
+# Uncomment if you need it:
+#sudo softwareupdate --install-rosetta --agree-to-license
