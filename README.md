@@ -5,6 +5,23 @@ dev-setup
   <img src="https://raw.githubusercontent.com/donnemartin/dev-setup-resources/master/res/repo-header.gif">
 </p>
 
+## ⚠️ 2026 Apple Silicon Update
+
+This fork was modernized in July 2026 for **Apple Silicon Macs** running current macOS. The original repo (and the sections below) targeted Intel Macs on OS X 10.10/10.11 and are kept largely intact as a **reference/historical record**. Key changes on the `apple-silicon-2026` branch:
+
+* **All scripts converted from bash to zsh** (`#!/usr/bin/env zsh`) — zsh has been the default macOS shell since Catalina. New `.zshrc`, `.zprofile`, and `.zsh_prompt` replace `.bash_profile`/`.bashrc`/`.bash_prompt` (the bash files remain, marked DEPRECATED, and are no longer synced by `bootstrap.sh`).
+* **Homebrew updated for Apple Silicon**: prefix is `/opt/homebrew` (was `/usr/local`), installer is the bash script (not ruby), `brew cask install` → `brew install --cask`, and the dead `caskroom/*` / `homebrew/dupes` / `homebrew/versions` taps and `--with-*` build options are gone.
+* **Deprecated/dead software is commented out and annotated** (`DEPRECATED:` / `OLD:`) rather than deleted, with modern replacements installed where they exist:
+  * Atom → VS Code, hub → gh, caffeine → KeepingYouAwake, osxfuse → macfuse, Microsoft Remote Desktop → Windows App, java cask → temurin, Skype → (shut down), Spectacle/SizeUp → native tiling or Rectangle, pygmentize → bat, boto → boto3, SAWS → `aws --cli-auto-prompt`, create-react-app → vite, jshint → eslint, nose → pytest, IPython Notebook profiles → JupyterLab.
+  * **Python 2 is EOL** — the `py2-data` virtualenv, `easy_install`, mrjob, and `mysql-python` sections are commented out as historical.
+* **macOS defaults (`osx.sh`) annotated for modern macOS**: settings blocked by SIP, removed features (Dashboard, secure empty trash, SystemUIServer menu extras, `tmutil disablelocal`, subpixel smoothing, etc.) are commented with notes; Safari/Mail tweaks note the Full Disk Access requirement.
+* `lockscreen.sh`'s Keychain.menu hack died in Catalina; `afk` now uses `pmset displaysleepnow` (or use Ctrl+Cmd+Q).
+* Old work-machine (NetJets-era) aliases, functions, and login-screen tweaks are commented out and marked `OLD`.
+
+Sections below this point are the original (Intel-era) documentation.
+
+---
+
 ## Motivation
 
 Setting up a new developer machine can be an **ad-hoc, manual, and time-consuming** process.  `dev-setup` aims to **simplify** the process with **easy-to-understand instructions** and **dotfiles/scripts** to **automate the setup** of the following:
