@@ -1,3 +1,6 @@
+# DEPRECATED (2026): bash version kept as a historical record.
+# The zsh port lives in ~/.zsh_prompt (sourced by ~/.zshrc).
+
 # Shell prompt based on the Solarized Dark theme.
 # Screenshot: http://i.imgur.com/EkEtphC.png
 # Heavily inspired by @necolas’s prompt: https://github.com/necolas/dotfiles

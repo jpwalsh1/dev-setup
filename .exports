@@ -1,3 +1,5 @@
+# ~/.exports — updated 2026 for zsh + Apple Silicon.
+
 # github.com/trapd00r/LS_COLORS
 command -v gdircolors >/dev/null 2>&1 || alias gdircolors="dircolors"
 eval "$(gdircolors -b ~/.dircolors)"
@@ -10,11 +12,11 @@ NODE_REPL_HISTORY_FILE=~/.node_history;
 # Allow 32³ entries; the default is 1000.
 NODE_REPL_HISTORY_SIZE='32768';
 
-# Increase Bash history size. Allow 32³ entries; the default is 500.
-export HISTSIZE='32768';
-export HISTFILESIZE="${HISTSIZE}";
-# Omit duplicates and commands that begin with a space from history.
-export HISTCONTROL='ignoreboth';
+# DEPRECATED: bash history vars (HISTFILESIZE/HISTCONTROL). zsh history is
+# configured in ~/.zshrc via HISTSIZE/SAVEHIST/setopt.
+#export HISTSIZE='32768';
+#export HISTFILESIZE="${HISTSIZE}";
+#export HISTCONTROL='ignoreboth';
 
 # Prefer US English and use UTF-8.
 export LANG='en_US.UTF-8';
@@ -26,5 +28,6 @@ export LESS_TERMCAP_md="${yellow}";
 # Don’t clear the screen after quitting a manual page.
 export MANPAGER='less -X';
 
-# Always enable colored `grep` output.
-export GREP_OPTIONS='--color=auto';
+# DEPRECATED: GREP_OPTIONS was removed from GNU grep (prints a warning).
+# Color is handled by the grep aliases in ~/.aliases instead.
+#export GREP_OPTIONS='--color=auto';
