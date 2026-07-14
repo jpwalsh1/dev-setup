@@ -66,9 +66,9 @@ alias week='date +%V'
 # Stopwatch
 alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date'
 
-# Get macOS software updates, and update Homebrew, npm, and Ruby gems
-# DEPRECATED: `brew cask upgrade` — casks now upgrade with plain `brew upgrade`
-alias update='sudo softwareupdate -i -a; brew update; brew upgrade; brew cleanup; npm install npm -g; npm update -g; sudo gem update --system; sudo gem update'
+# Get macOS software updates, and update Homebrew, npm, and Rust
+# (Ruby gem updates removed 2026 — no Ruby toolchain on this setup)
+alias update='sudo softwareupdate -i -a; brew update; brew upgrade; brew cleanup; npm install npm -g; npm update -g; rustup update'
 
 # IP addresses
 alias ip="dig +short myip.opendns.com @resolver1.opendns.com"

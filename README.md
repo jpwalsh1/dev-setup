@@ -17,6 +17,7 @@ This fork was modernized in July 2026 for **Apple Silicon Macs** running current
 * **macOS defaults (`osx.sh`) annotated for modern macOS**: settings blocked by SIP, removed features (Dashboard, secure empty trash, SystemUIServer menu extras, `tmutil disablelocal`, subpixel smoothing, etc.) are commented with notes; Safari/Mail tweaks note the Full Disk Access requirement.
 * `lockscreen.sh`'s Keychain.menu hack died in Catalina; `afk` now uses `pmset displaysleepnow` (or use Ctrl+Cmd+Q).
 * Old work-machine (NetJets-era) aliases, functions, and login-screen tweaks are commented out and marked `OLD`.
+* **Ruby (rbenv/ruby-build) and Go were removed** from the setup (July 2026); **Rust** is installed instead via `rustup` in `brew.sh`, with `~/.cargo/bin` on the PATH and `rustup update` wired into the `update` alias.
 
 Sections below this point are the original (Intel-era) documentation.
 
@@ -28,7 +29,7 @@ Setting up a new developer machine can be an **ad-hoc, manual, and time-consumin
 
 * **OS X updates and Xcode Command Line Tools**
 * **OS X defaults** geared towards developers
-* **Developer tools**: Vim, bash, tab completion, curl, git, GNU core utils, Python, Ruby, etc
+* **Developer tools**: Vim, zsh, tab completion, curl, git, GNU core utils, Python, Rust, etc
 * **Developer apps**: iTerm2, Sublime Text, Atom, VirtualBox, Vagrant, Docker, Chrome, etc
 * **Python data analysis**: IPython Notebook, NumPy, Pandas, Scikit-Learn, Matplotlib, etc
 * **Big Data platforms**: Spark (with IPython Notebook integration) and MapReduce
@@ -99,7 +100,7 @@ This repo takes a more **light-weight** approach to automation using a combinati
 * [Vagrant](#vagrant)
 * [Docker](#docker)
 * [Homebrew](#homebrew)
-* [Ruby and rbenv](#ruby-and-rbenv)
+* [Rust](#rust)
 * [Python](#python)
 * [Pip](#pip)
 * [Virtualenv](#virtualenv)
@@ -735,7 +736,7 @@ The [brew.sh script](#brewsh-script) installs Homebrew and a number of useful Ho
 
 If you prefer to install it separately, run the following command and follow the steps on the screen:
 
-    $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 #### Usage
 
@@ -769,53 +770,40 @@ To see what you have installed (with their version numbers):
 
     $ brew list --versions
 
-### Ruby and rbenv
+### Rust
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/donnemartin/dev-setup-resources/master/res/ruby.png">
-  <br/>
-</p>
-
-[Ruby](http://www.ruby-lang.org/) is already installed on Unix systems, but we don't want to mess around with that installation. More importantly, we want to be able to use the latest version of Ruby.
+[Rust](https://www.rust-lang.org/) replaces the Ruby and Go toolchains that earlier versions of this repo installed (removed July 2026).
 
 #### Installation
 
-`brew.sh` provides [rbenv](https://github.com/rbenv/rbenv) and [ruby-build](https://github.com/rbenv/ruby-build) which allow you to manage multiple versions of Ruby on the same machine.  `brew.sh` adds the following line to your `.extra` file to initialize `rbenv`:
+The [brew.sh script](#brewsh-script) installs [rustup](https://rustup.rs/), the official Rust toolchain manager, then uses it to install the stable toolchain plus the `clippy`, `rustfmt`, and `rust-analyzer` components:
 
 ```
-eval "$(rbenv init -)"
+$ brew install rustup
+$ rustup-init -y --no-modify-path
 ```
+
+Toolchains and binaries live in `~/.cargo`; the repo's `.path` file adds `~/.cargo/bin` to your `$PATH`.
 
 #### Usage
 
-`rbenv` uses `ruby-build` to download, compile, and install new versions of Ruby. You can see all versions available to download and install:
-
 ```
-$ ruby-build --definitions
+# check versions
+$ rustc --version
+$ cargo --version
+
+# create and run a new project
+$ cargo new hello && cd hello
+$ cargo run
+
+# lint, format, test
+$ cargo clippy
+$ cargo fmt
+$ cargo test
+
+# update the toolchain (also part of the `update` alias)
+$ rustup update
 ```
-
-To install a new version of Ruby:
-
-```
-# list all available versions installed on the system:
-$ rbenv install -l
-
-# install a Ruby version:
-$ rbenv install 2.2.3
-```
-
-To switch Ruby versions:
-
-```
-# set a local application-specific Ruby version in the current directory
-$ rbenv local 1.9.3
-
-# set the global version of Ruby to be used in all shells
-$ rbenv global 2.0.0
-
-```
-
-`rbenv` by default will install Ruby versions into a directory of the same name under `~/.rbenv/versions`. Because your user owns this directory, you no longer need to use `sudo` to install gems.
 
 ### Python
 

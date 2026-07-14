@@ -39,5 +39,3 @@ npm install -g less
 #npm install -g @angular/cli
 
 # brew install gradle
-
-#gem install jekyll

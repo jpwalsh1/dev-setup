@@ -70,16 +70,17 @@ brew install wget
 brew install python
 #brew install python3   # DEPRECATED: redundant, python IS python3 now
 
-# Install ruby-build and rbenv
-brew install ruby-build
-brew install rbenv
-LINE='eval "$(rbenv init - zsh)"'
-grep -q "rbenv init" ~/.extra 2>/dev/null || echo "$LINE" >> ~/.extra
+# REMOVED (2026): Ruby toolchain (ruby-build/rbenv) — no longer used.
+# REMOVED (2026): Go (golang) — replaced by Rust below.
 
-# Install Go
-brew install go   # formula renamed from golang
-#PATH='export PATH="/usr/local/opt/go/libexec/bin:$PATH"'   # DEPRECATED: old Intel prefix
-#GOPATH='export GOPATH="~/Documents/projects/go"'
+# Install Rust via rustup (the official toolchain manager; preferred over
+# `brew install rust` so you get rustup/cargo component and version management)
+brew install rustup
+# Install the stable toolchain non-interactively; puts binaries in ~/.cargo/bin
+# (added to PATH in ~/.path)
+rustup-init -y --no-modify-path
+# Useful components
+"$HOME/.cargo/bin/rustup" component add clippy rustfmt rust-analyzer
 
 # Install more recent versions of some macOS tools.
 brew install vim   # DEPRECATED: --override-system-vi option removed
