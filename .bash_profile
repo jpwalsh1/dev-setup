@@ -1,3 +1,7 @@
+# DEPRECATED (2026): this repo is now zsh-first (macOS default shell since
+# Catalina). See ~/.zshrc for the replacement. Kept as a historical record;
+# bootstrap.sh no longer syncs this file to ~.
+
 # Add `~/bin` to the `$PATH`
 export PATH="$HOME/bin:$PATH";
 

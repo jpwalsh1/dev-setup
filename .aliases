@@ -1,3 +1,6 @@
+# ~/.aliases — updated 2026 for zsh + Apple Silicon Homebrew (/opt/homebrew).
+# Work-specific (NetJets-era) aliases are commented out and marked OLD.
+
 # Easier navigation: .., ..., ...., ....., ~ and -
 alias ..="cd .."
 alias ...="cd ../.."
@@ -18,24 +21,17 @@ alias g="git"
 alias h="history"
 alias j="jobs"
 alias chmox="chmod +x"
-alias odr="cd ~/Documents/OneDrive\ -\ NetJets"
 alias gpf="find . -mindepth 1 -maxdepth 1 -type d -print -exec git -C {} pull \;"
 
-# Drive Mapping Alises
-alias sdrive="cd ~/njdrive/s"
-alias tdrive="cd ~/njdrive/t"
-alias udrive="cd ~/njdrive/u"
-alias vdrive="cd ~/njdrive/v"
-alias wdrive="cd ~/njdrive/w"
-alias xdrive="cd ~/njdrive/x"
-alias zdrive="cd ~/njdrive/z"
-
-# Detect which `ls` flavor is in use
-#if ls --color > /dev/null 2>&1; then # GNU `ls`
-#    colorflag="--color"
-#else # OS X `ls`
-#    colorflag="-G"
-#fi
+# OLD (NetJets): OneDrive and mapped network drive shortcuts
+#alias odr="cd ~/Documents/OneDrive\ -\ NetJets"
+#alias sdrive="cd ~/njdrive/s"
+#alias tdrive="cd ~/njdrive/t"
+#alias udrive="cd ~/njdrive/u"
+#alias vdrive="cd ~/njdrive/v"
+#alias wdrive="cd ~/njdrive/w"
+#alias xdrive="cd ~/njdrive/x"
+#alias zdrive="cd ~/njdrive/z"
 
 # Use Paul Irish's test here instead.
 # always use color, even when piping (to awk,grep,etc)
@@ -56,8 +52,10 @@ alias lsd="ls -LF ${colorflag} | grep --color=never '^d'"
 # Always use color output for `ls`
 alias ls="command ls ${colorflag}"
 
-# use LS Colors in .exports
-# export LS_COLORS='no=00:fi=00:di=01;34:ln=01;36:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arj=01;31:*.taz=01;31:*.lzh=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.gz=01;31:*.bz2=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.jpg=01;35:*.jpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.avi=01;35:*.fli=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.ogg=01;35:*.mp3=01;35:*.wav=01;35:'
+# Modern alternative (brew install eza): uncomment to use eza instead
+#alias ls="eza"
+#alias ll="eza -l"
+#alias la="eza -la"
 
 # Enable aliases to be sudo’ed
 alias sudo='sudo '
@@ -68,8 +66,9 @@ alias week='date +%V'
 # Stopwatch
 alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date'
 
-# Get OS X Software Updates, and update installed Ruby gems, Homebrew, npm, and their installed packages
-alias update='sudo softwareupdate -i -a; brew update; brew upgrade; brew cask upgrade; brew cleanup; npm install npm -g; npm update -g; sudo gem update --system; sudo gem update'
+# Get macOS software updates, and update Homebrew, npm, and Rust
+# (Ruby gem updates removed 2026 — no Ruby toolchain on this setup)
+alias update='sudo softwareupdate -i -a; brew update; brew upgrade; brew cleanup; npm install npm -g; npm update -g; rustup update'
 
 # IP addresses
 alias ip="dig +short myip.opendns.com @resolver1.opendns.com"
@@ -83,16 +82,17 @@ alias flush="dscacheutil -flushcache && killall -HUP mDNSResponder"
 alias lscleanup="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user && killall Finder"
 
 # View HTTP traffic
-alias sniff="sudo ngrep -d 'en1' -t '^(GET|POST) ' 'tcp and port 80'"
-alias httpdump="sudo tcpdump -i en1 -n -s 0 -w - | grep -a -o -E \"Host\: .*|GET \/.*\""
+# NOTE: en1 was Intel-era WiFi; on Apple Silicon laptops WiFi is en0
+alias sniff="sudo ngrep -d 'en0' -t '^(GET|POST) ' 'tcp and port 80'"
+alias httpdump="sudo tcpdump -i en0 -n -s 0 -w - | grep -a -o -E \"Host\: .*|GET \/.*\""
 
 # Canonical hex dump; some systems have this symlinked
 command -v hd > /dev/null || alias hd="hexdump -C"
 
-# OS X has no `md5sum`, so use `md5` as a fallback
+# macOS has no `md5sum`, so use `md5` as a fallback
 command -v md5sum > /dev/null || alias md5sum="md5"
 
-# OS X has no `sha1sum`, so use `shasum` as a fallback
+# macOS has no `sha1sum`, so use `shasum` as a fallback
 command -v sha1sum > /dev/null || alias sha1sum="shasum"
 
 # JavaScriptCore REPL
@@ -100,20 +100,17 @@ jscbin="/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Resources
 [ -e "${jscbin}" ] && alias jsc="${jscbin}";
 unset jscbin;
 
-# Trim new lines and copy to clipboard
-# alias c="tr -d '\n' | pbcopy"
-# Sort out if needed ^
-# Old alias instead
-# `cat` with beautiful colors. requires: sudo easy_install -U Pygments
-alias c='pygmentize -O style=monokai -f console256 -g'
-
+# `cat` with beautiful colors.
+# DEPRECATED: pygmentize (installed via easy_install) — use bat (brew install bat)
+#alias c='pygmentize -O style=monokai -f console256 -g'
+alias c='bat --style=plain'
 
 # Recursively delete `.DS_Store` files
 alias cleanup="find . -type f -name '*.DS_Store' -ls -delete"
 
 # Empty the Trash on all mounted volumes and the main HDD
-# Also, clear Apple’s System Logs to improve shell startup speed
-alias emptytrash="sudo rm -rfv /Volumes/*/.Trashes; sudo rm -rfv ~/.Trash; sudo rm -rfv /private/var/log/asl/*.asl"
+# DEPRECATED: clearing ASL logs — macOS moved to Unified Logging in Sierra
+alias emptytrash="sudo rm -rfv /Volumes/*/.Trashes; sudo rm -rfv ~/.Trash"
 
 # Show/hide hidden files in Finder
 alias show="defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder"
@@ -123,12 +120,15 @@ alias hide="defaults write com.apple.finder AppleShowAllFiles -bool false && kil
 alias hidedesktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
 alias showdesktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
 
-# URL-encode strings
-alias urlencode='python -c "import sys, urllib as ul; print ul.quote_plus(sys.argv[1]);"'
+# URL-encode strings (updated: python2 urllib is dead)
+alias urlencode='python3 -c "import sys, urllib.parse as ul; print(ul.quote_plus(sys.argv[1]))"'
 
 # Merge PDF files
-# Usage: `mergepdf -o output.pdf input{1,2,3}.pdf`
-alias mergepdf='/System/Library/Automator/Combine\ PDF\ Pages.action/Contents/Resources/join.py'
+# DEPRECATED: the Automator "Combine PDF Pages.action" (with its Python 2
+# join.py) was removed from modern macOS. Use qpdf instead (brew install qpdf):
+# Usage: `mergepdf output.pdf input1.pdf input2.pdf`
+mergepdf() { local out="$1"; shift; qpdf --empty --pages "$@" -- "$out"; }
+#alias mergepdf='/System/Library/Automator/Combine\ PDF\ Pages.action/Contents/Resources/join.py'
 
 # Disable Spotlight
 alias spotoff="sudo mdutil -a -i off"
@@ -148,12 +148,13 @@ alias badge="tput bel"
 alias map="xargs -n1"
 
 # One of @janmoesen’s ProTip™s
+# NOTE: requires lwp-request (Perl LWP); `curl -X` does the same thing
 for method in GET HEAD POST PUT DELETE TRACE OPTIONS; do
     alias "$method"="lwp-request -m '$method'"
 done
 
-# Make Grunt print stack traces by default
-command -v grunt > /dev/null && alias grunt="grunt --stack"
+# DEPRECATED: grunt is abandoned
+#command -v grunt > /dev/null && alias grunt="grunt --stack"
 
 # Stuff I never really use but cannot delete either because of http://xkcd.com/530/
 alias stfu="osascript -e 'set volume output muted true'"
@@ -164,9 +165,9 @@ alias pumpitup="osascript -e 'set volume 7'"
 alias chromekill="ps ux | grep '[C]hrome Helper --type=renderer' | grep -v extension-process | tr -s ' ' | cut -d ' ' -f2 | xargs kill"
 
 # Lock the screen (when going AFK)
-# alias afk="/System/Library/CoreServices/Menu\ Extras/User.menu/Contents/Resources/CGSession -suspend"
-# Use the new compiled lockscreen from lockscreen.sh. Mirrors touchbar lock functionality.
-alias afk="lockscreen"
+# DEPRECATED: the compiled lockscreen binary (lockscreen.sh) relied on a
+# Keychain.menu bundle removed in Catalina. Ctrl+Cmd+Q also works.
+alias afk="pmset displaysleepnow"
 
 # Reload the shell (i.e. invoke as a login shell)
 alias reload="exec $SHELL -l"
@@ -175,22 +176,23 @@ alias reload="exec $SHELL -l"
 alias pip_upgrade="pip freeze --local | grep -v '^\-e' | cut -d = -f 1  | xargs -n1 pip install -U"
 
 # Brew Things
-alias cask="brew cask"
-alias brew_update="brew -v update; brew upgrade --force-bottle --cleanup; brew cleanup; brew cask upgrade; brew cask cleanup; brew prune; brew doctor;"
+# DEPRECATED: `brew cask` subcommand, `brew prune`, and `--cleanup` flag were
+# all removed from Homebrew.
+#alias cask="brew cask"
+alias brew_update="brew -v update; brew upgrade; brew cleanup; brew doctor"
 
-# GNU Grep
+# GNU Grep (brew install grep provides ggrep on Apple Silicon)
 alias grep="ggrep --color=auto"
-alias fgrep="fgrep --color=auto"
-alias egrep="egrep --color=auto"
+alias fgrep="ggrep -F --color=auto"   # egrep/fgrep standalone are deprecated
+alias egrep="ggrep -E --color=auto"
 
-# Amazon account numbers
-alias devno="echo [insert number]"
-alias tstno="echo [insert number]"
-alias prdno="echo [insert number]"
-alias ssno="echo [insert number]"
-
-# Amazon Start Dev Instance in the morning
-alias devstart="njdev ec2 start-instances --instance-id [insert instance id]"
+# OLD (NetJets/AWS-era): account number reminders and dev instance start
+#alias devno="echo [insert number]"
+#alias tstno="echo [insert number]"
+#alias prdno="echo [insert number]"
+#alias ssno="echo [insert number]"
+#alias devstart="njdev ec2 start-instances --instance-id [insert instance id]"
 
 # Fix Python3 Virtual Environment after Python updates
-alias fixpy3="cd ~/.virtualenvs; find . -type l -delete; mkvirtualenv --python=/usr/local/bin/python3 py3-data"
+# Updated for Apple Silicon brew prefix
+alias fixpy3='cd ~/.virtualenvs; find . -type l -delete; mkvirtualenv --python="$(brew --prefix)/bin/python3" py3-data'
